@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory of all</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <h1 class="logo">Inventory of all</h1>
+        </div>
+        <div class="header-center">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search...">
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-profile" id="userProfileBtn">
+                <div class="avatar" id="headerAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span id="headerUserName">User Profile</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="user-dropdown" id="userDropdown">
+                <div class="dropdown-header">
+                    <div class="dropdown-avatar" id="dropdownAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="dropdown-user-info">
+                        <strong id="dropdownUserName">User Profile</strong>
+                        <span id="dropdownUserEmail">user@company.com</span>
+                    </div>
+                </div>
+                <div class="dropdown-divider"></div>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="#" class="dropdown-item" id="menuProfile">
+                        <i class="fas fa-user-circle"></i> My Profile
+                    </a>
+                    <a href="#" class="dropdown-item" id="menuSettings">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <a href="#" class="dropdown-item" id="menuNotifications">
+                        <i class="fas fa-bell"></i> Notifications
+                    </a>
+                    <a href="#" class="dropdown-item" id="menuHelp">
+                        <i class="fas fa-question-circle"></i> Help
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item" id="menuLogout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+                <div class="dropdown-footer">
+                    <span>v1.0.0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>My Profile</h2>
+                <button class="modal-close" id="closeProfileModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-section">
+                    <div class="profile-avatar-container">
+                        <div class="profile-avatar" id="profileAvatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <label class="avatar-upload-btn" for="avatarInput">
+                            <i class="fas fa-camera"></i> Change Photo
+                        </label>
+                        <input type="file" id="avatarInput" accept="image/*" hidden>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="profileName">Full Name</label>
+                    <input type="text" id="profileName" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="profileEmail">Email</label>
+                    <input type="email" id="profileEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="profileDepartment">Department</label>
+                    <select id="profileDepartment">
+                        <option value="Office">Office</option>
+                        <option value="IT">IT</option>
+                        <option value="HR">HR</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary btn-block" id="saveProfile">
+                    <i class="fas fa-save"></i> Save Profile
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="modal-close" id="closeSettingsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h3><i class="fas fa-lock"></i> Change Password</h3>
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <div class="password-input">
+                            <input type="password" id="currentPassword" placeholder="Enter current password">
+                            <button type="button" class="toggle-password" data-target="currentPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <div class="password-input">
+                            <input type="password" id="newPassword" placeholder="Enter new password">
+                            <button type="button" class="toggle-password" data-target="newPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <div class="password-input">
+                            <input type="password" id="confirmPassword" placeholder="Confirm new password">
+                            <button type="button" class="toggle-password" data-target="confirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="changePassword">
+                        <i class="fas fa-key"></i> Update Password
+                    </button>
+                </div>
+                <div class="settings-section">
+                    <h3><i class="fas fa-palette"></i> Customize Menu</h3>
+                    <div class="menu-customize">
+                        <label class="menu-toggle">
+                            <input type="checkbox" id="showProfile" checked>
+                            <span class="toggle-slider"></span>
+                            Show Profile Option
+                        </label>
+                        <label class="menu-toggle">
+                            <input type="checkbox" id="showSettings" checked>
+                            <span class="toggle-slider"></span>
+                            Show Settings Option
+                        </label>
+                        <label class="menu-toggle">
+                            <input type="checkbox" id="showNotifications" checked>
+                            <span class="toggle-slider"></span>
+                            Show Notifications Option
+                        </label>
+                        <label class="menu-toggle">
+                            <input type="checkbox" id="showHelp" checked>
+                            <span class="toggle-slider"></span>
+                            Show Help Option
+                        </label>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="saveMenuSettings">
+                        <i class="fas fa-save"></i> Save Menu Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <aside class="sidebar">
+            <div class="card register-card">
+                <div class="card-header">
+                    <h2>Register New Loan</h2>
+                </div>
+                <form id="loanForm" class="card-body">
+                    <div class="form-group">
+                        <label for="employeeName">Employee Name / ID</label>
+                        <select id="employeeName" required>
+                            <option value="">Select employee...</option>
+                            <option value="John Doe">John Doe</option>
+                            <option value="Mark Ranan">Mark Ranan</option>
+                            <option value="Mark Banan">Mark Banan</option>
+                            <option value="Jane Smith">Jane Smith</option>
+                            <option value="Bob Wilson">Bob Wilson</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Equipment Type</label>
+                        <div class="equipment-search">
+                            <input type="text" id="equipmentSearch" placeholder="Search...">
+                            <i class="fas fa-times clear-btn" id="clearSearch"></i>
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <div class="equipment-tags" id="equipmentTags">
+                            <button type="button" class="tag-btn active" data-type="all">
+                                <i class="fas fa-th-large"></i> All
+                            </button>
+                            <button type="button" class="tag-btn" data-type="Mouse">
+                                <i class="fas fa-mouse"></i> Mouse
+                            </button>
+                            <button type="button" class="tag-btn" data-type="Keyboard">
+                                <i class="fas fa-keyboard"></i> Keyboard
+                            </button>
+                            <button type="button" class="tag-btn" data-type="Charger">
+                                <i class="fas fa-plug"></i> Charger
+                            </button>
+                            <button type="button" class="tag-btn" data-type="Headphones">
+                                <i class="fas fa-headphones"></i> Headphones
+                            </button>
+                            <button type="button" class="tag-btn" data-type="Monitor">
+                                <i class="fas fa-desktop"></i> Monitor
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="equipmentId">Equipment ID / Serial No.</label>
+                        <input type="text" id="equipmentId" placeholder="M-001" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-plus-circle"></i> Record Loan
+                    </button>
+                </form>
+            </div>
+
+            <div class="card overview-card">
+                <div class="card-header">
+                    <h3>Quick overview</h3>
+                </div>
+                <div class="card-body" id="quickOverview">
+                    <p class="empty-state">No equipment currently borrowed</p>
+                </div>
+            </div>
+        </aside>
+
+        <section class="content">
+            <div class="card loans-card">
+                <div class="card-header">
+                    <h2>Current Loans</h2>
+                    <div class="filters">
+                        <div class="filter-group">
+                            <select id="filterEquipmentType" class="filter-select">
+                                <option value="">Equipment Type</option>
+                                <option value="Mouse">Mouse</option>
+                                <option value="Keyboard">Keyboard</option>
+                                <option value="Charger">Charger</option>
+                                <option value="Headphones">Headphones</option>
+                                <option value="Monitor">Monitor</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select id="filterStatus" class="filter-select">
+                                <option value="">Status</option>
+                                <option value="Borrowed">Borrowed</option>
+                                <option value="Available">Available</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="tableSearch" placeholder="Search">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="loans-table">
+                            <thead>
+                                <tr>
+                                    <th>Equipment ID</th>
+                                    <th>Equipment Description</th>
+                                    <th>Loaned To</th>
+                                    <th>Loan Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="loansTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" id="pagination">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>Inventory of all · System</span>
+        <span>System Office</span>
+    </footer>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-bell"></i>
+        <div class="notification-content">
+            <strong>Notifications</strong>
+            <span id="notificationMessage">Status updated.</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
